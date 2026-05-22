@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Now | Adventure Park</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;400&display=swap" rel="stylesheet">
+</head>
+<body class="book-now-body">
+  <video id="bgVideo" src="videos/rocky.mp4" autoplay loop muted playsinline></video>
+  <div class="bg-overlay"></div>
+  <header>
+    <div class="container header-flex">
+      <img src="image/logo.png" alt="Adventure Park Logo" class="logo">
+      <div class="header-title-group">
+        <h1>ADVENTURE PARK PROJECT</h1>
+        <p class="header-tagline">Unleash the Adventure Within!</p>
+      </div>
+      <nav>
+        <a href="index.html#home">HOME</a>
+        <a href="index.html#blog">BLOG</a>
+        <a href="index.html#contact">CONTACT US</a>
+        <a href="auth.html">LOGIN</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="book-now-animated-bg"></div>
+    <canvas id="confetti-canvas" style="position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none;z-index:10000;display:none;"></canvas>
+    <audio id="success-sound" src="https://cdn.pixabay.com/audio/2022/03/15/audio_115b9b7bfa.mp3" preload="auto"></audio>
+    <div class="book-now-container animate-fade-in">
+      <form id="bookNowForm" class="glass-card" aria-label="Book your adventure">
+        <div class="book-now-icon-anim" aria-hidden="true">
+          <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="28" cy="28" r="26" stroke="#ffd700" stroke-width="4" fill="url(#grad)"/>
+            <path d="M18 28l7 7 13-13" stroke="#4e54c8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs><radialGradient id="grad" cx="0.5" cy="0.5" r="0.5" fx="0.5" fy="0.5">
+              <stop offset="0%" stop-color="#fffbe6"/><stop offset="100%" stop-color="#ffd700" stop-opacity="0.3"/></radialGradient></defs>
+          </svg>
+        </div>
+        <h2>Book Your Adventure</h2>
+        <div class="form-group animate-stagger" style="animation-delay:0.1s">
+          <input type="text" id="name" placeholder=" " required autocomplete="off" aria-label="Your Name">
+          <label for="name">Your Name</label>
+        </div>
+        <div class="form-group animate-stagger" style="animation-delay:0.2s">
+          <input type="email" id="email" placeholder=" " required autocomplete="off" aria-label="Your Email">
+          <label for="email">Your Email</label>
+        </div>
+        <div class="form-group animate-stagger" style="animation-delay:0.3s">
+          <input type="number" id="tickets" placeholder=" " min="1" required autocomplete="off" aria-label="Number of Tickets">
+          <label for="tickets">Number of Tickets</label>
+        </div>
+        <button type="submit" class="button-animate book-btn animate-stagger" style="animation-delay:0.4s"><span>Book Now</span></button>
+        <div class="form-success" id="formSuccess">
+          <div id="lottie-checkmark" style="width:80px;height:80px;margin:0 auto 0.5em auto;"></div>
+          <div class="success-icon" style="display:none;">&#10003;</div>
+          <p>Thank you for booking!<br>We will contact you soon.</p>
+        </div>
+      </form>
+    </div>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+  <script>
+  // Confetti animation on form success
+  const confettiCanvas = document.getElementById('confetti-canvas');
+  const formSuccess = document.getElementById('formSuccess');
+  const bookNowForm = document.getElementById('bookNowForm');
+  const lottieCheckmark = document.getElementById('lottie-checkmark');
+  const successSound = document.getElementById('success-sound');
+  let lottieAnim = null;
+  function launchConfetti() {
+    if (!confettiCanvas) return;
+    confettiCanvas.width = window.innerWidth;
+    confettiCanvas.height = window.innerHeight;
+    confettiCanvas.style.display = 'block';
+    const ctx = confettiCanvas.getContext('2d');
+    const confettiCount = 120;
+    const confetti = [];
+    for (let i = 0; i < confettiCount; i++) {
+      confetti.push({
+        x: Math.random() * confettiCanvas.width,
+        y: Math.random() * -confettiCanvas.height,
+        r: Math.random() * 8 + 4,
+        d: Math.random() * confettiCount,
+        color: `hsl(${Math.random()*360},90%,60%)`,
+        tilt: Math.random() * 10 - 10,
+        tiltAngle: 0,
+        tiltAngleIncremental: (Math.random() * 0.07) + 0.05
+      });
+    }
+    let angle = 0;
+    let tiltAngle = 0;
+    function drawConfetti() {
+      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      angle += 0.01;
+      tiltAngle += 0.1;
+      for (let i = 0; i < confettiCount; i++) {
+        let c = confetti[i];
+        c.y += (Math.cos(angle + c.d) + 3 + c.r/2) / 2;
+        c.x += Math.sin(angle);
+        c.tiltAngle += c.tiltAngleIncremental;
+        c.tilt = Math.sin(c.tiltAngle) * 15;
+        ctx.beginPath();
+        ctx.lineWidth = c.r;
+        ctx.strokeStyle = c.color;
+        ctx.moveTo(c.x + c.tilt + c.r/3, c.y);
+        ctx.lineTo(c.x + c.tilt, c.y + c.tilt + c.r);
+        ctx.stroke();
+      }
+      requestAnimationFrame(drawConfetti);
+    }
+    drawConfetti();
+    setTimeout(() => { confettiCanvas.style.display = 'none'; ctx.clearRect(0,0,confettiCanvas.width,confettiCanvas.height); }, 2200);
+  }
+  function playLottieCheckmark() {
+    if (!lottieCheckmark) return;
+    if (lottieAnim) { lottieAnim.destroy(); lottieAnim = null; }
+    lottieAnim = lottie.loadAnimation({
+      container: lottieCheckmark,
+      renderer: 'svg',
+      loop: false,
+      autoplay: true,
+      path: 'https://assets2.lottiefiles.com/packages/lf20_jbrw3hcz.json' // animated checkmark
+    });
+  }
+  function playSuccessSound() {
+    if (successSound) { successSound.currentTime = 0; successSound.play(); }
+  }
+  if (bookNowForm && formSuccess) {
+    const origSubmit = bookNowForm.onsubmit;
+    bookNowForm.onsubmit = function(e) {
+      if (origSubmit) origSubmit.call(this, e);
+      setTimeout(launchConfetti, 200); // Launch confetti after form success
+      setTimeout(playLottieCheckmark, 200); // Play Lottie checkmark
+      setTimeout(playSuccessSound, 200); // Play success sound
+    };
+  }
+  </script>
+  <script src="script.js"></script>
+</body>
+</html> 

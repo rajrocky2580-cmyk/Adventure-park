@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | ADVENTURE PARK</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;400&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body class="luxury-home">
+  <div class="luxury-hero">
+    <header class="luxury-header">
+      <div class="luxury-logo">ADVENTURE PARK</div>
+      <nav class="luxury-nav">
+        <a href="booking.php" class="luxury-nav-btn">BOOK NOW</a>
+       
+      </nav>
+    </header>
+    <div class="luxury-hero-center" id="heroCarousel">
+      <div class="hero-slide" data-index="0" style="display: flex;">
+        <img src="image/pic 2.jpg" alt="Luxury Centerpiece" class="luxury-hero-img">
+        <button class="luxury-cta" id="discoverAttractionsBtn" aria-label="Discover Attractions">DISCOVER ATTRACTIONS</button>
+        <h1 class="luxury-headline">INSPIRED BY THE IMPOSSIBLE</h1>
+      </div>
+      <div class="hero-slide" data-index="1">
+        <img src="image/pic 5.jpg" alt="Zipline Adventure" class="luxury-hero-img">
+        <button class="luxury-cta" aria-label="Book Zipline" onclick="window.location.href='booking.html'">BOOK ZIPLINE</button>
+        <h1 class="luxury-headline">SOAR ABOVE THE PARK</h1>
+      </div>
+      <div class="hero-slide" data-index="2">
+        <img src="image/pic 6.jpg" alt="Wave Pool Fun" class="luxury-hero-img">
+        <button class="luxury-cta" aria-label="Book Wave Pool" onclick="window.location.href='booking.html'">BOOK WAVE POOL</button>
+        <h1 class="luxury-headline">MAKE A SPLASH!</h1>
+      </div>
+      <div class="hero-slide" data-index="3">
+        <img src="image/pic 7.webp" alt="Roller Coaster Thrill" class="luxury-hero-img">
+        <button class="luxury-cta" aria-label="Book Roller Coaster" onclick="window.location.href='booking.html'">BOOK ROLLER COASTER</button>
+        <h1 class="luxury-headline">FEEL THE RUSH</h1>
+      </div>
+    </div>
+    <div class="luxury-hero-dots" role="tablist" aria-label="Hero navigation">
+      <span class="luxury-dot active" id="heroDot0" aria-label="Show first slide" tabindex="0" role="tab" aria-selected="true"></span>
+      <span class="luxury-dot" id="heroDot1" aria-label="Show second slide" tabindex="0" role="tab" aria-selected="false"></span>
+      <span class="luxury-dot" id="heroDot2" aria-label="Show third slide" tabindex="0" role="tab" aria-selected="false"></span>
+      <span class="luxury-dot" id="heroDot3" aria-label="Show fourth slide" tabindex="0" role="tab" aria-selected="false"></span>
+    </div>
+  </div>
+  <style>
+    body.luxury-home {
+      margin: 0;
+      background: #111;
+      color: #fff;
+      font-family: 'Montserrat', Arial, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .luxury-hero {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      background: #111;
+      display: flex;
+      flex-direction: column;
+      justify-content: stretch;
+      align-items: stretch;
+      overflow: hidden;
+    }
+    .luxury-header {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 32px 48px 0 48px;
+      z-index: 10;
+    }
+    .luxury-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2em;
+      letter-spacing: 2px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .luxury-nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .luxury-nav-btn {
+      background: none;
+      border: 1.5px solid #fff;
+      color: #fff;
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 1.1em;
+      padding: 10px 32px;
+      border-radius: 24px;
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: background 0.2s, color 0.2s;
+      text-decoration: none;
+    }
+    .luxury-nav-btn:hover {
+      background: #fff;
+      color: #111;
+    }
+    .luxury-menu-icon {
+      font-size: 2em;
+      color: #fff;
+      cursor: pointer;
+      margin-left: 16px;
+      user-select: none;
+    }
+    .luxury-hero-center {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 5;
+      width: 100vw;
+    }
+    .luxury-hero-img {
+      width: 420px;
+      max-width: 80vw;
+      margin-bottom: 32px;
+      filter: drop-shadow(0 8px 48px #000a);
+      border-radius: 24px;
+      background: #222;
+      object-fit: contain;
+    }
+    .luxury-cta {
+      background: none;
+      border: 1.5px solid #fff;
+      color: #fff;
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 1.1em;
+      padding: 10px 32px;
+      border-radius: 24px;
+      cursor: pointer;
+      letter-spacing: 1px;
+      margin-bottom: 32px;
+      margin-top: 8px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .luxury-cta:hover {
+      background: #fff;
+      color: #111;
+    }
+    .luxury-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: 4vw;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #fff;
+      margin: 0;
+      margin-top: 16px;
+      text-align: center;
+      text-shadow: 0 2px 16px #000, 0 0 8px #4e54c8;
+    }
+    .luxury-hero-dots {
+      position: absolute;
+      right: 48px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      z-index: 10;
+    }
+    .luxury-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #fff;
+      opacity: 0.3;
+      border: 2px solid #fff;
+      transition: opacity 0.2s, background 0.2s;
+      cursor: pointer;
+    }
+    .luxury-dot.active {
+      opacity: 1;
+      background: #4e54c8;
+      border-color: #4e54c8;
+    }
+    @media (max-width: 700px) {
+      .luxury-header { padding: 18px 10px 0 10px; }
+      .luxury-logo { font-size: 1.2em; }
+      .luxury-hero-img { width: 90vw; }
+      .luxury-headline { font-size: 2em; }
+      .luxury-hero-dots { right: 10px; }
+    }
+    .review-label {
+      margin: 0;
+      font-weight: bold;
+      color: #4e54c8;
+    }
+    .review-text {
+      font-style: italic;
+      color: #222;
+      background: #f5f5f5;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .testimonial-card h4 {
+      font-size: 1.3em;
+      font-weight: bold;
+      color: #000;
+      margin-bottom: 4px;
+    }
+    .reviewer-label {
+      font-weight: bold;
+      color: #4e54c8;
+      margin-bottom: 4px;
+    }
+  </style>
+  <video id="bgVideo" src="video.mp4" autoplay loop muted playsinline></video>
+  <div class="bg-overlay"></div>
+  <header>
+    <div class="container header-flex">
+      <img src="image/logo.png" alt="Adventure Park Logo" class="logo">
+      <div class="header-title-group">
+        <h1>ADVENTURE PARK</h1>
+        <p class="header-tagline">Unleash the Adventure Within!</p>
+      </div>
+      <nav>
+        <a href="home.html">HOME</a>
+        <a href="blog.html">BLOG</a>
+        <a href="contact.html">CONTACT US</a>
+        <a href="booking.php">BOOK NOW</a>
+        <a href="login_form.php">LOGIN</a>
+        <span class="socials">
+          <a href="https://www.facebook.com/raaz.rocky.794" target="_blank"><i class="fab fa-facebook"></i></a>
+          <a href="https://www.instagram.com/rajrockyofficial?igsh=NTc4MTIwNjQ2YQ==" target="_blank"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/919608816870" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </span>
+      </nav>
+    </div>
+  </header>
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h2>LOOKING FOR FUN FOR THE WHOLE FAMILY?</h2>
+      <p class="hero-tagline">Welcome to the most thrilling destination for families, friends, and adventure seekers!</p>
+      <p>Our Adventure Park is the perfect destination for adventure seekers of all ages! With a variety of activities designed for different skill levels, everyone can experience the thrill of adventure together.</p>
+      <a href="booking.php" class="button-animate">Book now</a>
+      <div class="scroll-down-indicator">&#x25BC;</div>
+    </div>
+  </section>
+  <!-- Featured Activities -->
+  <section class="featured-activities">
+    <h2>Featured Activities</h2>
+    <div class="activities-grid">
+      <div class="activity-card">
+        <img src="image/pic 5.jpg" alt="Zipline">
+        <h4>Zipline</h4>
+        <p>Soar above the park for a bird's-eye view!</p>
+      </div>
+      <div class="activity-card">
+        <img src="image/pic 6.jpg" alt="Wave Pool">
+        <h4>Wave Pool</h4>
+        <p>Catch the waves and cool off in style.</p>
+      </div>
+      <div class="activity-card">
+        <img src="image/pic 7.webp" alt="Roller Coaster">
+        <h4>Roller Coaster</h4>
+        <p>Experience the ultimate adrenaline rush!</p>
+      </div>
+    </div>
+  </section>
+  <!-- About Section -->
+  <section class="about" id="about">
+    <div class="about-flex">
+      <div class="about-media">
+        <img src="image/park.jpg" alt="About Adventure Park" style="width: 500px; border-radius: 18px; box-shadow: 0 4px 24px rgba(0,0,0,0.15); display: block; margin-left: 0; margin-right: auto;">
+      </div>
+      <div class="about-info" style="color: #fff;">
+        <h3>About Our Park</h3>
+        <h2>Adventure awaits! Family friendly rides and thrilling adventures in our park.</h2>
+        <p>We promise to ensure the great adventure and thrilling experience to every enthusiast. Come to our land and enjoy every moment of your life with us.</p>
+        <div class="about-stats">
+          <div><span>5+</span><br>Years Experience</div>
+          <div><span>10+</span><br>Destinations</div>
+          <div><span>2000+</span><br>Reviews</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Attractions -->
+  <section class="attractions" id="attractions">
+    <h2>Our Attractions</h2>
+    <div class="attractions-grid">
+      <div class="attraction-card"><img src="image/pic 1.jpg" alt="Tornado"><span>Tornado</span></div>
+      <div class="attraction-card"><img src="image/pic 3.jpg" alt="Chairoplane"><span>Chairoplane</span></div>
+      <div class="attraction-card"><img src="image/pic8.webp" alt="Water Sport1"><span>Ride</span></div>
+      <div class="attraction-card"><img src="image/pic 9.webp" alt="Water Sport"><span>Water Sport</span></div>
+    </div>
+  </section>
+  <!-- Testimonials -->
+  <section class="testimonials" id="testimonials">
+    <h2>What Our PARK Says</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <img src="image/lund.jpg" alt="Lakshya Sahu">
+        <h4>Lakshya Sahu</h4>
+        <p class="location">From – Argora Ranchi</p>
+        <p class="review-label"><strong>Review:</strong></p>
+        <p class="review-text">"This park offers various adventure rides suitable for children. Visitors have praised it as a great place to experience adventure rides."</p>
+        <div class="stars">★★★★★</div>
+      </div>
+      <div class="testimonial-card">
+        <img src="image/aloke.jpg" alt="Alok Oraon">
+        <h4>Alok Oraon</h4>
+        <p class="location">From – Lohardaga</p>
+        <p class="review-label"><strong>Review:</strong></p>
+        <p class="review-text">"This Adventure Park offers a combination of adventure and water sports. Visitors have described it as a mind-blowing place and a great sporty spot for all ages."</p>
+        <div class="stars">★★★★☆</div>
+      </div>
+      <div class="testimonial-card">
+        <img src="image/aman.jpg" alt="Aman Guria">
+        <h4>Aman Guria</h4>
+        <p class="location">From – Gumla</p>
+        <p class="review-label"><strong>Review:</strong></p>
+        <p class="review-text">"This park features various water rides and a wave pool. Visitors appreciate its cleanliness and the range of activities suitable for both adults and children."</p>
+        <div class="stars">★★★★☆</div>
+      </div>
+      <div class="testimonial-card">
+        <img src="image/rocky.jpg" alt="Rocky Rastogi">
+        <h4>Rocky Rastogi</h4>
+        <p class="location">From – Chatra</p>
+        <p class="review-label"><strong>Review:</strong></p>
+        <p class="review-text">"Park offers a range of water attractions and is noted for its cleanliness and family-friendly environment. Each of these parks offers unique attractions and amenities."</p>
+        <div class="stars">★★★★★</div>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="footer-flex">
+      <div class="footer-about">
+        <h4>About</h4>
+        <p>
+          Nestled amidst breathtaking natural beauty, Adventure Park offers a wide range of exhilarating activities that will leave you breathless. Whether you're a seasoned adventurer or a first timer.
+        </p>
+        <div class="footer-socials">
+          <a href="https://www.facebook.com/raaz.rocky.794" target="_blank"><i class="fab fa-facebook"></i></a>
+          <a href="https://www.instagram.com/rajrockyofficial?igsh=NTc4MTIwNjQ2YQ==" target="_blank"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/919608816870" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-services">
+        <h4>Services</h4>
+        <ul>
+          <li>Fun Rides</li>
+          <li>Family Stay</li>
+          <li>Personal Guide</li>
+          <li>Children Friendly</li>
+          <li>Restaurant</li>
+          <li>World Class Rides</li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact</h4>
+        <p>📞 919608816870</p>
+        <p>✉️ changinglife8059@gmail.com</p>
+      </div>
+      <div class="footer-gallery">
+        <h4>Gallery</h4>
+        <div class="gallery-grid">
+          <img src="image/pic 1.jpg" alt="Gallery 1">
+          <img src="image/pic 2.jpg" alt="Gallery 2">
+          <img src="image/pic 7.webp" alt="Gallery 3">
+          <img src="image/pic 6.jpg" alt="Gallery 4">
+          <img src="image/pic 5.jpg" alt="Gallery 5">
+          <img src="image/pic 4.jpg" alt="Gallery 6">
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Created by  ROCKY, 2025</p>
+    </div>
+  </footer>
+  <!-- Attraction Video Modal -->
+  <div id="attractionVideoModal" class="attraction-modal">
+    <div class="attraction-modal-content">
+      <button id="closeAttractionModal" class="attraction-modal-close">&times;</button>
+      <div class="attraction-modal-video-wrapper">
+        <video id="attractionVideo" controls autoplay></video>
+        <div id="attractionTitle" class="attraction-modal-title"></div>
+      </div>
+      <div class="attraction-modal-nav">
+        <button id="prevAttraction" class="attraction-modal-nav-btn">&#8592;</button>
+        <div id="attractionDots" class="attraction-modal-dots"></div>
+        <button id="nextAttraction" class="attraction-modal-nav-btn">&#8594;</button>
+      </div>
+    </div>
+  </div>
+  <script src="https://kit.fontawesome.com/yourkitid.js" crossorigin="anonymous"></script>
+  <script src="script.js"></script>
+  <!-- MENU DRAWER STRUCTURE -->
+  <div id="luxuryNavDrawer" class="luxury-nav-drawer" aria-hidden="true">
+    <button id="closeNavDrawer" aria-label="Close menu">&times;</button>
+    <nav>
+      <a href="home.html">HOME</a>
+      <a href="blog.html">BLOG</a>
+      <a href="contact.html">CONTACT US</a>
+      <a href="booking.html">BOOK NOW</a>
+    </nav>
+  </div>
+</body>
+</html> 

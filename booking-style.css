@@ -1,0 +1,207 @@
+/* booking-style.css */
+
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-image: url('bg.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+    position: relative;
+    color: #000;
+  }
+  
+  video#bgVideo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+  }
+  
+  .bg-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: -1;
+  }
+  
+  /* Header styles */
+  header {
+    background: linear-gradient(to right, #000, #1e1e2f);
+    padding: 20px 0;
+    color: white;
+    position: relative;
+    z-index: 10;
+  }
+  
+  .container.header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    flex-wrap: wrap;
+  }
+  
+  .logo {
+    width: 80px;
+    height: auto;
+  }
+  
+  .header-title-group h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+  }
+  
+  .header-tagline {
+    font-size: 14px;
+    color: yellow;
+  }
+  
+  nav a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+  }
+  
+  nav a:hover {
+    color: #fbd300;
+  }
+  
+  /* Booking Container */
+  .book-now-container {
+    max-width: 600px;
+    margin: 60px auto;
+    padding: 20px;
+  }
+  
+  .glass-card {
+    background: rgba(251, 251, 251, 0.9);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    color: #000;
+  }
+  
+  /* Step Navigation */
+  .step-nav {
+    text-align: center;
+    margin-bottom: 25px;
+  }
+  
+  .step-nav span {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #ccc;
+    margin: 0 6px;
+    line-height: 22px;
+    font-size: 12px;
+    color: #555;
+    font-weight: bold;
+    cursor: default;
+  }
+  
+  .step-nav .active {
+    background: #4e54c8;
+    color: white;
+  }
+  
+  /* Form Steps */
+  .step {
+    display: none;
+  }
+  
+  .step.active {
+    display: block;
+  }
+  
+  /* Inputs and labels */
+  .form-group input,
+  .rides-list input[type='number'] {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+  }
+  
+  .rides-list label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 10px 0;
+  }
+  
+  .rides-list input[type='number'] {
+    width: 60px;
+  }
+  
+  /* Buttons */
+  button.book-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #1e1e2f;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    margin-top: 15px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+  }
+  
+  button.book-btn:hover {
+    background-color: #a4cd10;
+    color: #000;
+  }
+  
+  /* Payment Options */
+  .payment-options label {
+    display: block;
+    margin: 10px 0;
+  }
+  
+  .payment-options input {
+    margin-right: 10px;
+  }
+  
+  /* Summary & Confirmation */
+  .summary {
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 20px 0;
+    font-size: 15px;
+    color: #000;
+  }
+  
+  .form-success {
+    text-align: center;
+    padding: 20px;
+  }
+  
+  .success-icon {
+    font-size: 40px;
+    color: green;
+    margin-bottom: 10px;
+  }
+  

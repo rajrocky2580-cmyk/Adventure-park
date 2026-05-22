@@ -1,0 +1,7 @@
+# Exclude large video files (too big for GitHub's 25MB limit)
+video.mp4
+videos/
+
+# OS files
+.DS_Store
+Thumbs.db
